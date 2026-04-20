@@ -1,0 +1,75 @@
+:root {
+  --brand-dark: #3d342a;
+  --brand-darker: #2f2820;
+  --brand-surface: #f5efe4;
+  --brand-surface-2: #ece3d1;
+  --brand-cream: #faf6ee;
+  --brand-accent: #b89662;
+  --brand-accent-2: #d7b787;
+  --text: #524a40;
+  --text-h: #1f1a14;
+  --text-light: #8a7f72;
+  --text-on-dark: #efe6d4;
+  --text-on-dark-muted: #b7ad9a;
+  --border: rgba(61, 52, 42, 0.12);
+  --border-dark: rgba(239, 230, 212, 0.12);
+  --shadow-sm: 0 1px 2px rgba(31, 26, 20, 0.06);
+  --shadow-md: 0 10px 30px rgba(31, 26, 20, 0.08);
+
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+
+  font: 16px/1.6 var(--sans);
+  color: var(--text);
+  background: var(--brand-cream);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--brand-cream);
+}
+
+#root {
+  min-height: 100svh;
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  color: var(--text-h);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
