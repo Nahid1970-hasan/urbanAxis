@@ -197,6 +197,17 @@
   outline-offset: 4px;
 }
 
+/* One visible pill in every phase (same width) */
+.meet-cta--persist {
+  min-width: 300px;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.meet-cta__letsgo {
+  white-space: nowrap;
+}
+
 .meet-cta--initial {
   background: #f5d1d9;
   color: #c82333;
@@ -252,7 +263,6 @@
 .meet-cta--done {
   background: #f8d7da;
   color: #c82333;
-  min-width: 160px;
   box-shadow: 0 4px 16px rgba(200, 35, 51, 0.12);
   animation: meet-done-pop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
 }

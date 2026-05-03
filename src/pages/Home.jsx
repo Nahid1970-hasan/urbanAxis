@@ -434,32 +434,29 @@ function MeetTeamCta() {
         return () => window.clearTimeout(id)
     }, [phase])
 
-    if (phase === 'letsgo') {
-        return (
-            <a
-                className="meet-cta meet-cta--done"
-                href="#team"
-                aria-label="Let's go — meet our team section"
-            >
-                Let&apos;s go!
-            </a>
-        )
-    }
-
     return (
-        <div
-            className={`meet-cta meet-cta--initial ${phase === 'launch' ? 'meet-cta--launching' : ''}`}
-            role="status"
+        <a
+            href="#team"
+            className={`meet-cta meet-cta--persist ${phase === 'letsgo' ? 'meet-cta--done' : 'meet-cta--initial'} ${phase === 'launch' ? 'meet-cta--launching' : ''}`}
             aria-live="polite"
             aria-busy={phase === 'launch'}
+            aria-label={
+                phase === 'letsgo'
+                    ? "Let's go — jump to meet our team"
+                    : 'Meet with our team — link to team section'
+            }
         >
-            <span ref={innerRef} className="meet-cta__inner">
-                <span className="meet-cta__plane-holder" aria-hidden="true">
-                    <PaperPlaneIcon className="meet-cta__plane" />
+            {phase === 'letsgo' ? (
+                <span className="meet-cta__letsgo">Let&apos;s go!</span>
+            ) : (
+                <span ref={innerRef} className="meet-cta__inner">
+                    <span className="meet-cta__plane-holder" aria-hidden="true">
+                        <PaperPlaneIcon className="meet-cta__plane" />
+                    </span>
+                    <span className="meet-cta__label">Meet With Our Team</span>
                 </span>
-                <span className="meet-cta__label">Meet With Our Team</span>
-            </span>
-        </div>
+            )}
+        </a>
     )
 }
 
