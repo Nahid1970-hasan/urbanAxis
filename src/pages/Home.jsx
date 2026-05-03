@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import '../style/Home.css'
 
 const BRAND = 'UrbanAxis'
@@ -364,6 +364,105 @@ function Icon({ name, className = 'icon' }) {
     )
 }
 
+function PaperPlaneIcon({ className = '' }) {
+    return (
+        <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+            <path
+                fill="currentColor"
+                d="m2 21 21-9L2 3v8l13 1-13 1v8Z"
+            />
+        </svg>
+    )
+}
+
+function MeetTeamCta() {
+    const MEET_MS = 2000
+    const LETSGO_MS = 2000
+    const LAUNCH_FALLBACK_MS = 1000
+
+    const [phase, setPhase] = useState('meet')
+    const innerRef = useRef(null)
+
+    useEffect(() => {
+        if (phase !== 'meet') return undefined
+        const id = window.setTimeout(() => {
+            const prefersReduce =
+                typeof window !== 'undefined' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            setPhase(prefersReduce ? 'letsgo' : 'launch')
+        }, MEET_MS)
+        return () => window.clearTimeout(id)
+    }, [phase])
+
+    useEffect(() => {
+        if (phase !== 'launch') return undefined
+        const inner = innerRef.current
+        let disposed = false
+        let timedId
+
+        const finish = () => {
+            if (disposed) return
+            disposed = true
+            window.clearTimeout(timedId)
+            setPhase('letsgo')
+        }
+
+        timedId = window.setTimeout(finish, LAUNCH_FALLBACK_MS)
+
+        const onAnimEnd = (e) => {
+            if (
+                inner &&
+                e.target === inner &&
+                String(e.animationName).includes('meet-content-exit')
+            ) {
+                finish()
+            }
+        }
+
+        inner?.addEventListener('animationend', onAnimEnd)
+
+        return () => {
+            disposed = true
+            window.clearTimeout(timedId)
+            inner?.removeEventListener('animationend', onAnimEnd)
+        }
+    }, [phase])
+
+    useEffect(() => {
+        if (phase !== 'letsgo') return undefined
+        const id = window.setTimeout(() => setPhase('meet'), LETSGO_MS)
+        return () => window.clearTimeout(id)
+    }, [phase])
+
+    if (phase === 'letsgo') {
+        return (
+            <a
+                className="meet-cta meet-cta--done"
+                href="#team"
+                aria-label="Let's go — meet our team section"
+            >
+                Let&apos;s go!
+            </a>
+        )
+    }
+
+    return (
+        <div
+            className={`meet-cta meet-cta--initial ${phase === 'launch' ? 'meet-cta--launching' : ''}`}
+            role="status"
+            aria-live="polite"
+            aria-busy={phase === 'launch'}
+        >
+            <span ref={innerRef} className="meet-cta__inner">
+                <span className="meet-cta__plane-holder" aria-hidden="true">
+                    <PaperPlaneIcon className="meet-cta__plane" />
+                </span>
+                <span className="meet-cta__label">Meet With Our Team</span>
+            </span>
+        </div>
+    )
+}
+
 function Section({ id, kicker, title, subtitle, children, dark = false, className = '' }) {
     return (
         <section
@@ -389,7 +488,7 @@ function Home() {
 
     return (
         <div className="home">
-            <header className="hero">
+            <header id="home" className="hero">
                 <nav className="nav">
                     <a className="nav__logo" href="#home">
                         <span className="nav__logo-mark" aria-hidden="true">
@@ -424,10 +523,7 @@ function Home() {
                             <a className="btn btn--primary" href="#properties">
                                 Explore Properties
                             </a>
-                            <a className="btn btn--ghost-light" href="#contact">
-                                Schedule a Tour
-                                <Icon name="arrow" className="icon icon--sm" />
-                            </a>
+                            <MeetTeamCta />
                         </div>
                     </div>
                     <div className="hero__script" aria-hidden="true">
