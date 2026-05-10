@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import '../style/Home.css'
+import hachnayen from '../assets/img/team/Engr.hcnyn-sir.jpeg'
+import Rafiul from '../assets/img/team/Engr.Rafiul.jpeg'
+import ArchForhad from '../assets/img/team/ArchForhadv.jpeg'
+import Ishrak from '../assets/img/team/Inhrak.png'
+import Abdullah from '../assets/img/team/Abdullah.png'
+import Ashikur from '../assets/img/team/engr.Ashik.png'
+import Jahidul from '../assets/img/team/Jahid.png'
+import Habibullah from '../assets/img/team/Habibullah.png'
+import Ahsan from '../assets/img/team/Ahsan_Habib.png'
+import Siam from '../assets/img/team/Siam.PNG'
 
 const BRAND = 'UrbanAxis'
 
@@ -45,13 +55,13 @@ const team = [
         name: 'Engr. Md Hachnayen Ahmed',
         role: 'Senior Civil Engineer',
         bio: 'B.Sc. Engg (Civil), M.Engg in DRR. Member of IEB, CDA and CoxDA enlisted. RAJUK-ECPS registered (RSE), Dhaka Cant. Board enlisted, GMICE (UK), and young engineer member of IABSE, Zurich.',
-        img: 'https://images.unsplash.com/photo-1600486913747-55e5470d6f40?auto=format&fit=crop&w=500&q=70',
+        img: hachnayen,
     },
     {
         name: 'Engr. Rafiul Khan',
         role: 'Structural Engineer',
         bio: 'B.Sc. Engg (Civil), Member-IEB. Leads structural design and analysis for residential and commercial projects.',
-        img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=70',
+        img: Rafiul,
     },
     {
         name: 'Engr. Asmaul Hossain',
@@ -69,49 +79,49 @@ const team = [
         name: 'Md. Farhad Miah',
         role: 'Senior Consultant',
         bio: 'Bachelor of Architecture (B.Arch). Senior architectural consultant leading project planning and approvals.',
-        img: 'https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?auto=format&fit=crop&w=500&q=70',
+        img: ArchForhad,
     },
     {
         name: 'Ishrak Shalih Talukder',
         role: 'Architectural Consultant',
         bio: 'Bachelor of Architecture (B.Arch), Member-IAB. Consults on residential and commercial developments.',
-        img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=70',
+        img: Ishrak,
     },
     {
         name: 'Abdullah Al Mamun',
         role: 'Junior Consultant',
         bio: 'Bachelor of Architecture (B.Arch). Assists on consulting engagements, drafting, and documentation.',
-        img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=70',
+        img: Abdullah,
     },
     {
         name: 'Engr. Md Ashikur Rahman',
         role: 'Electrical Engineer',
         bio: 'B.Sc. in EEE. Member-IEB and MIEAIQ, DGHA certified, RAJUK-ECPS registered and GLB enlisted.',
-        img: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=500&q=70',
+        img: Ashikur,
     },
     {
         name: 'Md. Jahidul Haque',
         role: 'Project Manager',
         bio: 'Diploma in Civil Technology. Oversees day-to-day execution and on-site delivery for every project.',
-        img: 'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=500&q=70',
+        img: Jahidul,
     },
     {
         name: 'Md. Habibullah',
         role: 'Construction Supervisor',
         bio: '1st Class Govt. Contractor. Manages site teams, schedules, and overall construction quality.',
-        img: 'https://images.unsplash.com/photo-1542190891-2093d38760f2?auto=format&fit=crop&w=500&q=70',
+        img: Habibullah,
     },
     {
         name: 'Ahsan Habib Ratul',
         role: 'Sr. Executive — Business Development',
         bio: 'Builds client relationships and leads growth initiatives across new and existing markets.',
-        img: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=500&q=70',
+        img: Ahsan,
     },
     {
         name: 'Md. Mahfuzur Rahman Siam',
         role: 'Executive — Marketing',
         bio: 'Drives marketing campaigns, brand presence, and client outreach across digital channels.',
-        img: 'https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?auto=format&fit=crop&w=500&q=70',
+        img: Siam,
     },
 ]
 
