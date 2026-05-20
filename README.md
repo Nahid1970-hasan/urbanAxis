@@ -1,16 +1,64 @@
-# React + Vite
+# UrbanAxis
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend: **React + Vite** at the repo root (`npm run dev` → Vite, port from root `.env` `VITE_*`).
 
-Currently, two official plugins are available:
+Backend: **Express + MySQL** in **`backend/`** (`npm run dev:api` from root, or `cd backend && npm run dev`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Frontend env (root `.env`)
 
-## React Compiler
+Only `VITE_*` variables here — they are exposed to the browser.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```env
+VITE_FRONTEND_HOST=127.0.0.1
+VITE_PORT=5177
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
 
-## Expanding the ESLint configuration
+Copy from `.env.example` and adjust. **Do not** put `JWT_SECRET`, `MYSQL_*`, or backend-only keys in this file.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Backend env (`backend/.env`)
+
+Server secrets and database — **not** visible to Vite.
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Edit `backend/.env`: set `MYSQL_*`, `JWT_SECRET`, and optionally `SEED_ADMIN_*`. Ensure MySQL has database `urbanx` (or whatever you set for `MYSQL_DATABASE`):
+
+```sql
+CREATE DATABASE IF NOT EXISTS urbanx CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+## Run both
+
+**Terminal 1 — API (port 8000):**
+
+```bash
+npm run dev:api
+```
+
+**Terminal 2 — Vite UI (port 5177):**
+
+```bash
+npm run dev
+```
+
+`FRONTEND_ORIGIN` in `backend/.env` must include your Vite origin (e.g. `http://127.0.0.1:5177,http://localhost:5177`) so CORS allows the browser.
+
+## API quick reference
+
+| Method | Path | Description |
+|--------|------|--------------|
+| GET | `/` | JSON hello (used by frontend `pingApi`) |
+| GET | `/api/health` | Health + uptime |
+| POST | `/api/auth/login` | Body: `{ "username", "password" }` → `{ token, user }` |
+| GET | `/api/auth/me` | Header: `Authorization: Bearer <token>` |
+
+Default seeded admin (after first successful DB connect): `admin` / `admin123` unless you change `SEED_ADMIN_*` in `backend/.env`.
+
+Frontend helper: `src/lib/api.js` — `getApiBaseUrl()`, `apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify({...}) })`.
+
+## Node
+
+Use **Node 20+** for Vite 8 and this API (see `backend/package.json` `engines`).
